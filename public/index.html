@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS_AngadbirSingh</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { margin-bottom: 4px; }
+    .box { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-top: 16px; }
+    button { padding: 8px 14px; border: 0; border-radius: 6px; background: #ff9900; cursor: pointer; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border-bottom: 1px solid #eee; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>AWS_AngadbirSingh</h1>
+  <p>Express frontend talking to a Flask backend.</p>
+
+  <div class="box">
+    <button id="helloBtn">Call Flask backend</button>
+    <p id="hello"></p>
+  </div>
+
+  <div class="box">
+    <button id="studentsBtn">Load students</button>
+    <table id="table" hidden>
+      <thead><tr><th>ID</th><th>Name</th><th>Course</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    document.getElementById("helloBtn").onclick = async () => {
+      const out = document.getElementById("hello");
+      try {
+        const res = await fetch("/api/hello");
+        const data = await res.json();
+        out.textContent = data.message || data.error;
+      } catch (e) {
+        out.textContent = "Request failed";
+      }
+    };
+
+    document.getElementById("studentsBtn").onclick = async () => {
+      const table = document.getElementById("table");
+      const body = table.querySelector("tbody");
+      body.innerHTML = "";
+      try {
+        const res = await fetch("/api/students");
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error();
+        data.forEach(s => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${s.id}</td><td>${s.name}</td><td>${s.course}</td>`;
+          body.appendChild(tr);
+        });
+        table.hidden = false;
+      } catch (e) {
+        alert("Could not load students. Is the Flask backend running?");
+      }
+    };
+  </script>
+</body>
+</html>

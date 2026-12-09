@@ -1,0 +1,16 @@
+{
+  "name": "aws-angadbirsingh-frontend",
+  "version": "1.0.0",
+  "description": "Express frontend for the AWS_AngadbirSingh sample app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
