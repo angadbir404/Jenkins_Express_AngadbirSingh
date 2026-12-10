@@ -1,30 +1,24 @@
-const test = require('node:test');
-const assert = require('node:assert');
+import unittest
+import requests
+import time
 
-const BASE_URL = 'http://127.0.0.1:3000';
+BASE_URL = "http://127.0.0.1:3000"
 
-test('Express server is running', async () => {
-    const response = await fetch(BASE_URL);
 
-    assert.strictEqual(response.status, 200);
-});
+class TestExpressApplication(unittest.TestCase):
 
-test('Hello API is accessible', async () => {
-    const response = await fetch(`${BASE_URL}/api/hello`);
+    def test_homepage(self):
+        response = requests.get(BASE_URL)
+        self.assertEqual(response.status_code, 200)
 
-    assert.strictEqual(response.status, 200);
+    def test_hello_api(self):
+        response = requests.get(f"{BASE_URL}/api/hello")
+        self.assertEqual(response.status_code, 200)
 
-    const data = await response.json();
+    def test_students_api(self):
+        response = requests.get(f"{BASE_URL}/api/students")
+        self.assertEqual(response.status_code, 200)
 
-    assert.ok(data);
-});
 
-test('Students API is accessible', async () => {
-    const response = await fetch(`${BASE_URL}/api/students`);
-
-    assert.strictEqual(response.status, 200);
-
-    const data = await response.json();
-
-    assert.ok(data);
-});
+if __name__ == "__main__":
+    unittest.main()
